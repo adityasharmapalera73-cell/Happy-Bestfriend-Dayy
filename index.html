@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bestfriend's Day Surprise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Great+Vibes&family=Fredoka:wght@600&family=Grand+Hotel&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Rich Dark Pink/Wine Aura Background */
+            background: radial-gradient(circle at center, #4a0d25 0%, #1f020e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Comfortaa', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Next Level Glowing Floating Hearts and Stars */
+        .heart-bg {
+            position: absolute;
+            color: #ff3366;
+            text-shadow: 0 0 8px #ff3366, 0 0 15px #ff85a2;
+            animation: floatHearts 5s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes floatHearts {
+            0% {
+                transform: translateY(105vh) scale(0.4) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(-15vh) scale(1.1) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Premium Aesthetic Glassmorphism Frame */
+        .screen-container {
+            width: 100%;
+            max-width: 850px;
+            height: 550px;
+            /* Custom aesthetic pastel gradient instead of harsh white background */
+            background: linear-gradient(135deg, rgba(255, 230, 238, 0.94) 0%, rgba(255, 245, 247, 0.96) 100%);
+            border-radius: 30px;
+            position: relative;
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 64, 129, 0.2);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(232, 69, 118, 0.25);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        /* Subtle aesthetic graph overlay with faint pink grid lines */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 30px 30px;
+            background-image: linear-gradient(to right, rgba(232, 69, 118, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(232, 69, 118, 0.05) 1px, transparent 1px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Modern Aesthetic Neon Glow Bottom and Accents */
+        .glow-accent-bottom {
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(232, 69, 118, 0.4) 0%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+            animation: pulseAura 4s infinite alternate ease-in-out;
+        }
+
+        .glow-accent-left {
+            position: absolute;
+            top: 20%;
+            left: -80px;
+            width: 250px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 64, 129, 0.3) 0%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+            animation: pulseAura 5s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes pulseAura {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.2); opacity: 0.9; }
+        }
+
+        /* Base Page layout */
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* Text Styles */
+        h1.oyee {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 75px;
+            color: #9c1c49;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 8px rgba(156, 28, 73, 0.15);
+        }
+
+        p.sub-script {
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: bold;
+            font-size: 28px;
+            color: #383838;
+            margin-bottom: 8px;
+        }
+
+        p.cursive-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 52px;
+            color: #bd1c53;
+            margin-bottom: 30px;
+        }
+
+        /* PNG blending properties so they merge flawlessly and remove white box background */
+        .cat-img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 8px 16px rgba(156, 28, 73, 0.2));
+            mix-blend-mode: multiply;
+            background: transparent !important;
+        }
+
+        /* Buttons Layout */
+        .btn-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #bd1c53 0%, #8a103a 100%);
+            color: white;
+            border: none;
+            padding: 14px 45px;
+            font-size: 26px;
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(138, 16, 58, 0.35);
+        }
+
+        .btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 12px 25px rgba(232, 69, 118, 0.5);
+        }
+
+        /* Page 2 Text Layout */
+        h2.how-dare {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 55px;
+            color: #9c1c49;
+            margin-top: 15px;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        /* Page 4 Text Layout */
+        h2.bf-day {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 40px;
+            color: #9c1c49;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+        .bf-subtext {
+            font-size: 18px;
+            color: #bd1c53;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        /* Premium Letter Box with scrolling space for longer letters */
+        .letter-box {
+            background: rgba(255, 255, 255, 0.96);
+            border: 2px dashed #ff4081;
+            padding: 25px 35px;
+            max-width: 650px;
+            max-height: 380px;
+            overflow-y: auto;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #2b2b2b;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 24px;
+            animation: pulseGlow 2.5s infinite alternate ease-in-out;
+        }
+
+        /* Custom styling for internal scrolling bar inside the letter box */
+        .letter-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-box::-webkit-scrollbar-thumb {
+            background-color: rgba(232, 69, 118, 0.3);
+            border-radius: 10px;
+        }
+        
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 8px 25px rgba(232, 69, 118, 0.15);
+                transform: scale(1);
+            }
+            100% {
+                box-shadow: 0 18px 40px rgba(232, 69, 118, 0.4);
+                transform: scale(1.01);
+            }
+        }
+
+        /* Glowing text shifting effect */
+        .highlight-text {
+            font-size: 16px;
+            background: linear-gradient(45deg, #ff0055, #9c1c49, #ff527b, #ff0055);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textFlow 3s ease infinite;
+            font-weight: 900;
+        }
+
+        /* FULL BOlD NEXT LEVEL NEON TEXT EFFECT FOR FINAL PAGE */
+        .neon-bold-text {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 46px;
+            font-weight: 900;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            line-height: 1.3;
+            /* Multi-layered dark pink/pink premium cyber glow */
+            text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055, 0 0 40px #ff527b, 0 0 8px #9c1c49;
+            animation: neonBlink 1.5s infinite alternate ease-in-out;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes neonBlink {
+            0% { opacity: 0.95; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.03); text-shadow: 0 0 15px #ff0055, 0 0 30px #ff3366, 0 0 50px #ff79b0, 0 0 12px #9c1c49; }
+        }
+
+        @keyframes textFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Polaroid Photo Array Layout */
+        .photo-gallery {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        .polaroid {
+            background: white;
+            padding: 12px 12px 28px 12px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+            transform: rotate(-4deg);
+            width: 140px;
+            transition: all 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.15) rotate(0deg) translateY(-10px);
+            z-index: 10;
+            box-shadow: 0 20px 35px rgba(156, 28, 73, 0.3);
+        }
+        .polaroid:nth-child(2) { transform: rotate(4deg); }
+        .polaroid:nth-child(3) { transform: rotate(-1deg); }
+        .polaroid img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Gift layout configuration with multiply blend to eliminate white edges */
+        .gift-box-img {
+            width: 210px;
+            height: auto;
+            cursor: pointer;
+            animation: bounce 1.8s infinite ease-in-out;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 12px 20px rgba(0,0,0,0.2));
+            mix-blend-mode: multiply;
+            background: transparent !important;
+        }
+
+        .envelope-img {
+            width: 260px; 
+            height: auto; 
+            cursor: pointer; 
+            margin-bottom: 15px; 
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15)); 
+            mix-blend-mode: multiply;
+            background: transparent !important;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-18px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts_wrapper" style="position: absolute; width:100%; height:100%; overflow:hidden; z-index:0;"></div>
+
+    <div class="screen-container">
+        <div class="grid-overlay"></div>
+        <div class="glow-accent-left"></div>
+        <div class="glow-accent-bottom"></div>
+
+        <div class="page active" id="page1">
+            <h1 class="oyee">OYEE</h1>
+            <p class="sub-script">I made something for you</p>
+            <p class="cursive-text">Do you want to see?</p>
+            <div class="btn-container">
+                <button class="btn" onclick="navigateTo('page3')">Yes</button>
+                <button class="btn" onclick="navigateTo('page2')">No</button>
+            </div>
+        </div>
+
+        <div class="page" id="page2">
+            <img class="cat-img" src="angry_cat.png" alt="Angry Cat">
+            <h2 class="how-dare">HOW DARE YOU!?</h2>
+            <button class="btn" onclick="navigateTo('page1')">Go back</button>
+        </div>
+
+        <div class="page" id="page3">
+            <img class="cat-img" src="cute_cat1.png" alt="Cute Cat">
+            <p class="cursive-text" style="margin-bottom:15px; font-size: 58px;">That's ma good girl 🌻</p>
+            <button class="btn" onclick="navigateTo('page4')">Click</button>
+        </div>
+
+        <div class="page" id="page4">
+            <img class="cat-img" src="glasses_cat.png" alt="Glasses Cat">
+            <h2 class="bf-day">HAPPY BESTFRIEND'S DAY ❤️</h2>
+            <p class="bf-subtext">YOU ARE MY FAVORITE NOTIFICATION 💕</p>
+            <p class="bf-subtext" style="font-size:16px; margin-bottom:25px;">STAY CUTE, STAY HAPPY, STAY MINE 💉✨</p>
+            <button class="btn" onclick="navigateTo('page5')">Next</button>
+        </div>
+
+        <div class="page" id="page5">
+            <img src="envelope.png" alt="Envelope" class="envelope-img" onclick="navigateTo('page6')">
+            <p class="cursive-text" style="font-size: 45px; cursor: pointer;" onclick="navigateTo('page6')">Tap here to open</p>
+        </div>
+
+        <div class="page" id="page6">
+            <div class="letter-box">
+                <h3 style="color: #9c1c49; font-size: 18px; margin-bottom: 15px;">💌 To My Best Friend, <span class="highlight-text">Radhika</span> 💌</h3>
+                <p style="margin-bottom: 12px;">Dear Radhika ❤️✨,</p>
+                <p style="margin-bottom: 12px;">It feels amazing to think that we became best friends in March 2025, and today it's been over <span class="highlight-text">460 days of friendship</span>. 🥹💖 Time has passed so quickly, but every single day has added beautiful memories to our journey. 🌸📖✨</p>
+                <p style="margin-bottom: 12px;">Thank you for being such an important part of my life. 🤗💕 You are not just my best friend; you are someone who brings happiness, comfort, and positivity wherever you go. 🌈💫</p>
+                <p style="margin-bottom: 12px;">From our random conversations 😂📱 to the moments when we supported each other 🤝❤️, every memory with you is special. Your kindness, your smile 😊🌹, and the way you always make things better mean more to me than words can express.</p>
+                <p style="margin-bottom: 12px;">No matter how much time passes, I will always cherish our friendship and all the wonderful moments we've shared. 🫶✨ I hope we continue making countless memories, laughing together, and staying close for many more years. 🎉💖</p>
+                <p style="margin-bottom: 15px;">You are truly one of the best things that happened in my life, and I am grateful to have a best friend like you. 🌷❤️</p>
+                <p style="font-size: 16px; color: #bd1c53; margin-bottom: 15px;">Happy 460+ Days of Friendship, Bestie! 🎊🥳💞</p>
+                <p style="color: #383838; font-size: 13px;">With lots of appreciation and care,<br><strong style="color: #9c1c49; font-size: 15px;">Adi ❤️🫂✨</strong></p>
+            </div>
+            <button class="btn" style="margin-top:20px; padding: 10px 35px; font-size: 20px;" onclick="navigateTo('page7')">Click Here</button>
+        </div>
+
+        <div class="page" id="page7">
+            <div class="photo-gallery">
+                <div class="polaroid"><img src="friend1.jpg" alt="Friend 1"></div>
+                <div class="polaroid"><img src="friend2.jpg" alt="Friend 2"></div>
+                <div class="polaroid"><img src="friend3.jpg" alt="Friend 3"></div>
+            </div>
+            <h2 class="bf-day" style="font-family:'Grand Hotel', cursive; font-size: 65px; margin: 0; color: #9c1c49;">I Love You</h2>
+            <p class="bf-subtext" style="color:#383838; font-size:17px; margin-bottom: 15px;">You don't know how much you mean to me</p>
+            <button class="btn" onclick="navigateTo('page8')">Click</button>
+        </div>
+
+        <div class="page" id="page8">
+            <h2 class="cursive-text" style="font-size: 48px; margin-bottom:15px;">Here's a surprise for you!!!</h2>
+            <img class="gift-box-img" src="gift_box.png" alt="Gift Box" onclick="navigateTo('page9')">
+            <p style="font-size: 16px; color:#444; font-weight: bold; letter-spacing: 1px;">👇 Tap here</p>
+        </div>
+
+        <div class="page" id="page9">
+            <h2 class="cursive-text" style="font-family: 'Grand Hotel', cursive; font-size: 55px; margin-bottom: 10px;">Ye lo coldrink pee lo</h2>
+            <img src="coca_cola_cat.png" alt="Coca Cola Cat" style="width: 190px; height: auto; margin-bottom: 15px; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15)); mix-blend-mode: multiply; background: transparent !important;">
+            
+            <div class="neon-bold-text">I love you babiee 💋💋</div>
+            
+            <p class="cursive-text" style="font-size: 30px; margin: 0; color: #9c1c49;">You + Me = Forever ✨🤞</p>
+        </div>
+
+    </div>
+
+    <script>
+        function navigateTo(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Generate glowing neon hearts/stars sequence background
+        function createHearts() {
+            const wrapper = document.getElementById('hearts_wrapper');
+            const heartSymbols = ['❤️', '💖', '💗', '💕', '✨', '🌸'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3.5) + 's'; 
+                heart.style.fontSize = (Math.random() * 26 + 14) + 'px';
+                
+                wrapper.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 5500);
+            }, 250); 
+        }
+
+        window.onload = createHearts;
+    </script>
+</body>
+</html>
